@@ -1,6 +1,6 @@
 # nlp-practical
 
-NLP1 practicals for Group 55. Both projects share the dataset loaders in
+NLP1 practicals for Group 55. The projects share the dataset loaders in
 `data_loader.py`.
 
 ## Project 1
@@ -38,3 +38,7 @@ Results and the score chart are written to `results/validation/sst2/official/`.
 Project 2 uses pretrained embeddings on SST-2. The report covers vocabulary
 coverage, word similarities, encoder comparisons, and the final paired
 seed results. [Results](part2/RESULTS.md) · [Reproduction commands](part2/README.md)
+
+## Project 3
+
+[Bonsai prompting results](part3/RESULTS.md) · [Setup and reproduction commands](part3/README.md)

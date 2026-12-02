@@ -222,3 +222,4 @@ __marimo__/
 # Generated results and downloaded embeddings
 /results/validation/
 /results/part2/
+/results/part3/
