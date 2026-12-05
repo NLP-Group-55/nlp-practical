@@ -118,17 +118,10 @@ def main():
         ("thinking-128", "sampled-42"), ("4b-zero-shot", "zero-shot"),
         ("zero-shot-answer-cue", "zero-shot"),
     ]
-    if screen:
-        comparisons.extend([
-            ("no-mistakes", "zero-shot"), ("make-mistakes", "zero-shot"), ("sol-high", "zero-shot"),
-            ("two-shot", "zero-shot"), ("four-shot", "zero-shot"), ("four-shot", "two-shot"),
-            ("four-shot-reverse", "four-shot"), ("four-shot-choice-7", "four-shot"),
-            ("four-shot-choice-123", "four-shot"),
-        ])
-    else:
-        comparisons += [(name, "zero-shot") for name in ("no-mistakes", "sol-high", "two-shot", "four-shot") if name in reports]
-        comparisons.append(("four-shot", "two-shot"))
-        comparisons += [(name, "four-shot") for name in reports if name.startswith("four-shot-")]
+    comparisons += [(name, "zero-shot") for name in ("no-mistakes", "make-mistakes", "sol-high", "two-shot", "four-shot")]
+    comparisons.append(("four-shot", "two-shot"))
+    comparisons += [(name, "four-shot") for name in reports if name.startswith("four-shot-")]
+    if not screen:
         few_shot_4b = [name for name in reports if name.startswith("4b-") and name != "4b-zero-shot"]
         for name in few_shot_4b:
             comparisons.extend([(name, name.removeprefix("4b-")), (name, "4b-zero-shot")])

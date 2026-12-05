@@ -164,27 +164,15 @@ def run_setting(model, processor, setting, data, rows, report, checkpoint):
 
 
 def validation_settings(output, digest=None):
-    available = {setting.name: setting for setting in SCREEN}
     scores = {}
     for setting in SCREEN:
         report = json.loads((output / "screen" / f"{setting.name}.json").read_bytes())
         if digest and report["metadata"]["input_sha256"] != digest:
             raise ValueError(f"Development run {setting.name} used a different input file.")
         scores[setting.name] = report["metrics"]["macro_f1"]
-    best_instruction = max(("zero-shot", "no-mistakes", "sol-high"), key=scores.__getitem__)
     best_few_shot = max((*FEW_SHOT, *FOUR_SHOT_VARIANTS), key=lambda setting: scores[setting.name])
-    shortlist = [BASE]
-    if best_instruction != BASE.name:
-        shortlist.append(available[best_instruction])
-    if best_instruction != "sol-high":
-        shortlist.append(available["sol-high"])
-    shortlist.extend([ANSWER_CUE, *FEW_SHOT])
-    if best_few_shot not in FEW_SHOT:
-        shortlist.append(best_few_shot)
-    shortlist.extend([
-        *SAMPLED, LARGER, replace(best_few_shot, name=f"4b-{best_few_shot.name}", size="4b"), THINKING,
-    ])
-    return shortlist
+    matched_4b = replace(best_few_shot, name=f"4b-{best_few_shot.name}", size="4b")
+    return [*SCREEN, matched_4b]
 
 
 def run_stage(args, data, digest):

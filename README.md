@@ -41,4 +41,4 @@ seed results. [Results](part2/RESULTS.md) · [Reproduction commands](part2/READM
 
 ## Project 3
 
-[Bonsai prompting results](part3/RESULTS.md) · [Setup and reproduction commands](part3/README.md)
+[Bonsai prompting results](part3/RESULTS.md) · [LoRA results](part3/LORA_RESULTS.md) · [Slides](part3/nlp1-project-3.pptx) · [Setup and reproduction commands](part3/README.md)
